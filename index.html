@@ -138,19 +138,19 @@ h1{font-size:clamp(38px,7vw,52px)}
 <p class="hinweis" id="demo2" hidden style="margin-top:12px">Testversion mit dem Passwort «Ballon-Test». Hier siehst du nur Spielstände von diesem Gerät.</p>
 <form id="lpf"><p><label for="lppw">Passwort für Lehrpersonen</label></p><div class="row" style="justify-content:flex-start"><input class="feld" id="lppw" type="password" autocomplete="current-password"><button class="go">Anmelden</button></div></form>
 <p class="meld" id="lpmeld" role="status"></p>
-<div id="lpd" hidden><div class="kopf" id="lpkopf"></div><table><thead><tr><th>Figur</th><th>Sterne</th><th>Mathe</th><th>Deutsch</th><th>Zuletzt gespielt</th></tr></thead><tbody id="lptab"></tbody></table><div id="lpk" hidden></div>
+<div id="lpd" hidden><div class="row" style="justify-content:flex-start"><button class="go" id="lpspiel">Alle Übungen ausprobieren</button><button class="round" id="lpzuT">Eigene Themen</button><button class="round" id="lpzuK">Klasse verwalten</button></div><div class="kopf" id="lpkopf"></div><table><thead><tr><th>Figur</th><th>Sterne</th><th>Mathe</th><th>Deutsch</th><th>Zuletzt gespielt</th></tr></thead><tbody id="lptab"></tbody></table><div id="lpk" hidden></div>
 <h3>Wo hakt es in der Klasse?</h3><div id="lpwo"></div>
-<h3>Eigene Themen</h3><p>Sie erscheinen beim NMG-Ballon. Das geht auch für andere Fächer, zum Beispiel für Lernwörter oder Musik.</p><div id="thl"></div>
+<h3 id="thk0">Eigene Themen</h3><p>Sie erscheinen beim NMG-Ballon. Das geht auch für andere Fächer, zum Beispiel für Lernwörter oder Musik.</p><div id="thl"></div>
 <form id="thf"><h3 id="thk" style="font-size:19px">Neues Thema</h3><p><label for="tht">Titel</label><br><input class="feld" id="tht" maxlength="40" autocomplete="off"></p><p><label for="thb">Kurze Beschreibung (freiwillig)</label><br><input class="feld" id="thb" maxlength="80" autocomplete="off"></p>
 <p><label for="thq">Fragen, eine pro Zeile: Frage | richtige Antwort | falsch | falsch</label><br><textarea class="feld" id="thq" rows="8" style="height:auto;max-width:none;font-size:16px;line-height:1.5" placeholder="Wie viele Beine hat ein Käfer? | sechs | acht | vier"></textarea></p>
 <p class="meld" id="thm" role="status"></p><div class="row" style="justify-content:flex-start"><button class="go" id="ths">Thema speichern</button><button type="button" class="round" id="thx">Felder leeren</button></div></form>
-<h3>Klasse verwalten</h3><div class="row" style="justify-content:flex-start"><button class="round" id="lpneu">Aktualisieren</button><button class="round" id="lpalle"></button><button class="round" id="lpdruck">Login-Karten drucken</button><button class="round" id="lpweg">Alle Spielstände löschen</button></div>
+<h3 id="lpvw">Klasse verwalten</h3><div class="row" style="justify-content:flex-start"><button class="round" id="lpneu">Aktualisieren</button><button class="round" id="lpalle"></button><button class="round" id="lpdruck">Login-Karten drucken</button><button class="round" id="lpweg">Alle Spielstände löschen</button></div>
 <form id="lpwf"><p><label for="lpneupw">Neues Passwort (mindestens 12 Zeichen)</label></p><div class="row" style="justify-content:flex-start"><input class="feld" id="lpneupw" type="password" autocomplete="new-password"><button class="round">Passwort ändern</button></div></form>
 <p><button class="go" id="lpaus">Abmelden</button></p></div>
 <p><button class="round" id="lpz">Zurück</button></p></section>
 <div id="karten"></div>
 <section id="home" hidden>
-<div class="top"><h1>Übersicht</h1><div class="top"><button class="round" id="towelt">Zur Welt</button><button class="round" id="dim"></button><button class="round" id="snd"></button></div></div>
+<div class="top"><h1>Übersicht</h1><div class="top"><button class="round" id="probe" hidden>Probe beenden</button><button class="round" id="towelt">Zur Welt</button><button class="round" id="dim"></button><button class="round" id="snd"></button></div></div>
 <div class="fleet"><h2 style="background:#173a92">Mathe</h2><div id="fm"></div></div>
 <div class="fleet"><h2 style="background:#a92318">Deutsch</h2><div id="fd"></div></div>
 <div class="fleet"><h2 style="background:#4c600c">NMG</h2><div id="fn"></div></div>
@@ -3864,7 +3864,7 @@ function streu(){coins=[];$('coins').innerHTML='';for(let i=0;i<900&&coins.lengt
 const setHero=c=>{if(hsig!=c){hsig=c;$('hero').className=c}};
 function hudup(){$('hst').innerHTML=starSvg(1).split('</svg>')[0]+'</svg>'+alle();$('hco').innerHTML=TALER+P.co}
 function world(){nahe=null;hsig='';$('hero').innerHTML=avatar(P.look);$('pet').innerHTML=P.pet?img(STICKER[P.pet-1]):'';
- $('hpass').textContent=ONL?'Abmelden':'Pass';$('hwho').innerHTML=figur(P.look);$('hwho').insertAdjacentHTML('beforeend','<span></span>');$('hwho').lastChild.textContent=P.name;hudup();
+ $('hpass').textContent=ONL?.lp?'Probe beenden':ONL?'Abmelden':'Pass';$('hwho').innerHTML=figur(P.look);$('hwho').insertAdjacentHTML('beforeend','<span></span>');$('hwho').lastChild.textContent=P.name;hudup();
  $('map').hidden=aktiv;$('tags').innerHTML='';if(aktiv)D3.auf();else D3?.el.remove();
  if(!aktiv)$('stns').innerHTML=Object.entries(ORT).map(([k,[x,y]])=>{const o=offen(k);return`<button class="stn ${o?'':'zu'}" data-g="${k}" style="left:${x-90}px;top:${y-222}px">${balloon(MODES[k])}${o?'':LOCK}<span>${MODES[k].n}<small>${o?`${sterne(k)} von ${MODES[k].fl.length*3} Sternen`:'noch zu'}</small></span></button>`}).join('')+Object.entries(HAUS).map(([k,[x,y,n]],i)=>`<button class="stn" data-g="${k}" style="left:${x-90}px;top:${y-150}px">${DACH[i+1]}<span>${n}</span></button>`).join('');
  const zu=[...WEG.m,...WEG.d].filter(k=>!offen(k)&&offen(vor(k)));
@@ -4127,11 +4127,14 @@ const merken=()=>{try{sessionStorage.setItem('ballon-sitz',JSON.stringify({sitzu
 function wieder(){try{const d=JSON.parse(sessionStorage.getItem('ballon-sitz'));if(!d)return false;ONL={sitzung:d.sitzung,alle:d.alle,themen:d.themen,neu:false};setThemen(d.themen);P=d.P;S={view:'world',pid:P.id};document.documentElement.classList.add('netz');if(load('rest-'+P.id,null))sichern();spawn();return true}catch{return false}}
 // Speichert kurz nach jeder Änderung; ohne Internet bleibt der Stand auf dem Gerät und wird nachgeschickt
 let warte=0;
-function sichern(){ONL.neu=true;save('rest-'+P.id,stand(P));merken();clearTimeout(warte);warte=setTimeout(senden,900)}
+function sichern(){if(ONL.lp)return;ONL.neu=true;save('rest-'+P.id,stand(P));merken();clearTimeout(warte);warte=setTimeout(senden,900)}
 async function senden(){const o=ONL,p=P;if(!o||!o.neu||o.laeuft)return;clearTimeout(warte);o.neu=false;o.laeuft=true;const r=await rpc('speichern',{p_sitzung:o.sitzung,p_stand:stand(p)});o.laeuft=false;
  if(r.fehler){if(r.fehler=='sitzung'){if(ONL==o)raus(true)}else{o.neu=true;if(ONL==o){$('quest').textContent='Kein Internet. Dein Stand wird später gespeichert.';warte=setTimeout(senden,12000)}}return false}
  o.alle=r.alle;if(!o.neu){try{localStorage.removeItem('ballon-rest-'+p.id)}catch{}}Object.assign(p,zusammen(p,r.stand));if(ONL==o)merken();if(o.neu&&ONL==o)warte=setTimeout(senden,300);return true}
-async function raus(abgelaufen){const o=ONL;if(o&&!abgelaufen){await Promise.race([(async()=>{while(o.laeuft)await new Promise(r=>setTimeout(r,80));await senden()})(),new Promise(r=>setTimeout(r,4000))]);rpc('abmelden',{p_sitzung:o.sitzung})}
+// Lehrperson spielt zur Probe: alle Themen offen, nichts wird gespeichert
+$('lpspiel').onclick=()=>{ONL={lp:true,alle:true};document.documentElement.classList.add('netz');P={...blank('Lehrperson',neu()),co:500};S={view:'home',pid:null};spawn();show('home')};
+for(const[a,b]of[['lpzuT','thk0'],['lpzuK','lpvw']])$(a).onclick=()=>$(b).scrollIntoView({behavior:'smooth'});
+async function raus(abgelaufen){if(ONL?.lp){ONL=null;P=null;S={view:'lp'};document.documentElement.classList.remove('netz');return show('lp')}const o=ONL;if(o&&!abgelaufen){await Promise.race([(async()=>{while(o.laeuft)await new Promise(r=>setTimeout(r,80));await senden()})(),new Promise(r=>setTimeout(r,4000))]);rpc('abmelden',{p_sitzung:o.sitzung})}
  clearTimeout(warte);ONL=null;P=null;setThemen();S={view:'who'};document.documentElement.classList.remove('netz');try{sessionStorage.removeItem('ballon-sitz')}catch{}show('who');if(abgelaufen)meld('lmeld',{fehler:'sitzung'})}
 addEventListener('visibilitychange',()=>{if(document.hidden)senden()});addEventListener('online',senden);
 async function vonKarte(){const m=/^#k-([0-9a-f]{32})$/.exec(location.hash);if(!m||!NETZ)return false;try{history.replaceState(null,'',location.pathname+location.search)}catch{}const r=await rpc('karte',{p_karte:m[1]});if(r.fehler){show('who');meld('lmeld',r)}else rein(r);return true}
@@ -4181,7 +4184,7 @@ async function demo(name,a){const D=load('demo',null)||{alle:false,k:DN.map((t,i
 const VIEWS=['who','login','lp','make','world','pass','shop','home','level','play','end','album','info'];
 function show(v){clearTimeout(timer);S.view=v;VIEWS.forEach(x=>$(x).hidden=x!=v);scrollTo(0,0);({who,login,lp,make,world,pass,shop,home,level,play:task,end,album,info})[v]()}
 function home(){$('snd').textContent=sound?'Ton ist an':'Ton ist aus';$('dim').textContent=aktiv?'Ansicht: 3D':'Ansicht: 2D';
- for(const b of $('home').querySelectorAll('[data-m]'))b.style.opacity=offen(b.dataset.m)?1:.45;$('hmsg').textContent='';$('toinfo').hidden=!!ONL}
+ for(const b of $('home').querySelectorAll('[data-m]'))b.style.opacity=offen(b.dataset.m)?1:.45;$('hmsg').textContent='';$('toinfo').hidden=!!ONL;$('probe').hidden=!ONL?.lp}
 let wp=0;
 function info(){document.documentElement.classList.toggle('netz',!gast||!!ONL);wp=Math.max(0,P?L.indexOf(P):Math.min(wp,L.length-1));const p=L[wp];$('reset').textContent='Diese Figur löschen';$('reset').hidden=$('cshow').hidden=!p;$('ccode').textContent='';
  $('alloff').textContent=load('alleoffen',false)?'Alle Themen sind offen. Wieder freischalten lassen':'Alle Themen öffnen';
@@ -4249,7 +4252,7 @@ $('home').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=
 $('flights').onclick=e=>{const b=e.target.closest('button');if(b){S.lv=+b.dataset.l;start()}};
 $('lback').onclick=()=>show(S.from||'world');$('ehome').onclick=()=>show(S.from||'world');$('aback').onclick=$('towelt').onclick=()=>show('world');$('iback').onclick=()=>show(P?'home':'who');
 $('dim').onclick=()=>{kaputt=false;save('ansicht',aktiv?'2d':'3d');ansicht();if(!frei(hero.x,hero.y))spawn();home();if(!aktiv&&load('ansicht','3d')=='3d')$('hmsg').textContent='3D geht auf diesem Gerät leider nicht.'};
-$('winfo').onclick=()=>show('info');$('alloff').onclick=()=>{save('alleoffen',!load('alleoffen',false));info()};$('cshow').onclick=()=>$('ccode').textContent=code(L[wp]);
+$('probe').onclick=()=>raus();$('winfo').onclick=()=>show('info');$('alloff').onclick=()=>{save('alleoffen',!load('alleoffen',false));info()};$('cshow').onclick=()=>$('ccode').textContent=code(L[wp]);
 $('quit').onclick=()=>show('level');$('toinfo').onclick=()=>show('info');
 $('next').onclick=next;$('again').onclick=()=>start();$('fix').onclick=()=>start(mix(S.miss));
 $('snd').onclick=()=>{sound=!sound;save('ton',sound);tone(523,784);home()};
